@@ -84,8 +84,13 @@ The plot shows the training episodes (stochastic policy, from the SB3 Monitor lo
 `runs/`); the table shows deterministic evaluation on the held-out episodes. Per-episode
 returns are in `results/eval_returns.csv`.
 
-**What happened in step 4, and why:** see [EXPLANATION.md](EXPLANATION.md).
-<!-- TODO (Mate): EXPLANATION.md is yours to write (max 100 words). -->
+## What happened in step 4, and why
+
+Without θ̇, the observation [cos θ, sin θ] no longer describes the whole state: at the same angle the pendulum can swing left or right, fast or slow, and each needs different torque. The agent can't tell these apart, so it never learns the swing-up: −1241, as bad as random (−1210).
+
+The fix stacks the last two frames. Pendulum moves θ by θ̇·dt each step, so the angle change between frames gives θ̇ exactly. The agent recovers to −149 (full: −153) but learns more slowly (about 16k instead of 5k steps), because it must work out velocity itself.
+
+(Also in [EXPLANATION.md](EXPLANATION.md).)
 
 ## How long each step takes
 
@@ -134,8 +139,8 @@ Measured by `run_all.py` on this machine: Intel(R) Core(TM) Ultra 7 255H (16 log
 
 ## Time spent
 
-Hours spent: TODO (Mate)
+Hours spent: 5 hours
 
 ## What I would do with one more day
 
-TODO (Mate)
+Run 10 seeds instead of 3 and report confidence intervals, because 3 seeds can hide a bad one. I'd also add a GitHub Actions workflow that runs the tests and a 2,000-step smoke run on every commit, so a broken change gets caught before anyone trains for 15 minutes.
