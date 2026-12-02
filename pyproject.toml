@@ -1,0 +1,32 @@
+[project]
+name = "shift-sac-pendulum"
+version = "0.1.0"
+description = "Team SHIFT intake task, Part 1: SAC on Pendulum-v1, with and without angular velocity"
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = [
+    "gymnasium==1.4.0",
+    "stable-baselines3==2.9.2",
+    "torch==2.15.0",
+    "numpy==2.5.5",
+    # 3.1.2 is newer, but Windows Smart App Control blocked its DLLs on the dev machine.
+    "pandas==3.1.1",
+    "matplotlib==3.11.2",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+# CPU-only torch wheels: this project never uses a GPU, and the default Linux
+# wheel would pull in about 3 GB of CUDA libraries.
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
