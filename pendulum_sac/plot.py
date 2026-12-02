@@ -80,19 +80,14 @@ def main(runs_dir: str | Path = RUNS_DIR, results_dir: str | Path = RESULTS_DIR)
         ax.plot(grid, mean, color=COLOR[variant], lw=1.6, label=f"{LABEL[variant]} (n={len(curves)})")
         ends.append((variant, grid[-1], mean[-1]))
 
-    # Reference lines. Curves start near the random level on the left, so that label goes right.
-    backing = dict(boxstyle="square,pad=0.15", facecolor="white", edgecolor="none", alpha=0.85)
+    # Reference lines, named in the legend: a variant's curve can sit on top of either line,
+    # so a label drawn on the line itself could hide data.
     ev_path = results_dir / "eval_returns.csv"
     if ev_path.exists():
         ev = pd.read_csv(ev_path)
         rnd = ev.loc[ev.agent == "random", "return"].mean()
-        ax.axhline(rnd, color=INK_2, lw=1.2, ls=(0, (6, 3)))
-        ax.annotate(f"random policy, eval mean {rnd:.0f}", (1, rnd), xycoords=("axes fraction", "data"),
-                    xytext=(-6, 5), textcoords="offset points", ha="right", color=INK_2, fontsize=9,
-                    bbox=backing)
-    ax.axhline(TARGET, color=INK_2, lw=1.2, ls=(0, (1.5, 2.5)))
-    ax.annotate(f"target {TARGET:.0f}", (0, TARGET), xycoords=("axes fraction", "data"),
-                xytext=(6, 5), textcoords="offset points", color=INK_2, fontsize=9, bbox=backing)
+        ax.axhline(rnd, color=INK_2, lw=1.2, ls=(0, (6, 3)), label=f"random policy, eval mean {rnd:.0f}")
+    ax.axhline(TARGET, color=INK_2, lw=1.2, ls=(0, (1.5, 2.5)), label=f"target {TARGET:.0f}")
 
     # Direct labels at the right end of each mean line (text in ink, a colored tick for identity).
     if ends:
@@ -119,7 +114,7 @@ def main(runs_dir: str | Path = RUNS_DIR, results_dir: str | Path = RESULTS_DIR)
         ax.spines[side].set_color("#bdbdbd")
     ax.tick_params(colors=INK_2)
     if n_seeds:
-        leg = ax.legend(loc="lower right", frameon=True, fontsize=9)
+        leg = ax.legend(loc="center right", frameon=True, fontsize=9)
         leg.get_frame().set_edgecolor(GRID)
         for t in leg.get_texts():
             t.set_color(INK)

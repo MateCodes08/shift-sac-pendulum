@@ -1,0 +1,14 @@
+step,seconds
+train full seed 0,766.0
+train full seed 1,765.4
+train full seed 2,765.6
+train no_vel seed 0,786.5
+train no_vel seed 1,784.1
+train no_vel seed 2,783.9
+train fix seed 0,782.1
+train fix seed 1,778.7
+train fix seed 2,780.5
+"train all 9 runs (wall clock, --jobs 9)",790.1
+"evaluate (all agents + random, 20 episodes each)",9.1
+plot,0.2
+total,799.4
